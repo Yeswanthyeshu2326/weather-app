@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple weather application to check current weather conditions worldwide">
+    <title>Global Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header id="app-header">
+        <h1>🌍 Global Weather App</h1>
+        <p id="current-date-time"></p>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Location Selection Form -->
+        <section class="search-section" id="search-section">
+            <h2>Select Location</h2>
+
+            <div class="dropdown-group">
+                <!-- Country Dropdown -->
+                <div class="dropdown-container">
+                    <label for="country-select">Country</label>
+                    <select id="country-select">
+                        <option value="">-- Select Country --</option>
+                    </select>
+                </div>
+
+                <!-- State / Region Dropdown -->
+                <div class="dropdown-container">
+                    <label for="state-select">State / Region</label>
+                    <select id="state-select" disabled>
+                        <option value="">-- Select State --</option>
+                    </select>
+                </div>
+
+                <!-- City / Village Dropdown -->
+                <div class="dropdown-container">
+                    <label for="city-select">City / Village</label>
+                    <select id="city-select" disabled>
+                        <option value="">-- Select City --</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Search Button -->
+            <button id="search-btn" disabled>🔍 Search Weather</button>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-message hidden">
+            <p>⚠️ <span id="error-text"></span></p>
+        </div>
+
+        <!-- Weather Display Card -->
+        <section id="weather-card" class="weather-card hidden">
+            <div class="weather-header">
+                <h2 id="weather-place">--</h2>
+                <p id="weather-country">--</p>
+            </div>
+
+            <div class="weather-icon-temp">
+                <span id="weather-icon" class="weather-icon"></span>
+                <div>
+                    <p id="weather-temp" class="temp">--</p>
+                    <p id="weather-condition">--</p>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <span class="detail-label">🌡️ Feels Like</span>
+                    <span id="feels-like" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">💧 Humidity</span>
+                    <span id="humidity" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">💨 Wind Speed</span>
+                    <span id="wind-speed" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">🌅 Sunrise</span>
+                    <span id="sunrise" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">🌇 Sunset</span>
+                    <span id="sunset" class="detail-value">--</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">🕐 Last Updated</span>
+                    <span id="last-updated" class="detail-value">--</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <p>Built with ❤️ | Global Weather App &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

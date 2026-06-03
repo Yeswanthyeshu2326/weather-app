@@ -1,0 +1,344 @@
+/* =============================================
+   Global Weather App - Stylesheet
+   A simple, clean weather application
+   ============================================= */
+
+/* ---------- Reset & Base Styles ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background-color: #f0f4f8;
+    color: #333;
+    transition: background-color 0.5s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   Dynamic Background Classes
+   (Applied via JavaScript based on weather)
+   ======================================== */
+
+/* Sunny / Clear sky */
+body.weather-sunny {
+    background-color: #87CEEB;
+}
+
+/* Cloudy */
+body.weather-cloudy {
+    background-color: #b0b8c1;
+}
+
+/* Rainy */
+body.weather-rainy {
+    background-color: #7a8a99;
+}
+
+/* Thunderstorm */
+body.weather-thunderstorm {
+    background-color: #3d3d5c;
+    color: #eee;
+}
+
+/* Snow */
+body.weather-snow {
+    background-color: #e8edf2;
+}
+
+/* Night time */
+body.weather-night {
+    background-color: #1a1a3e;
+    color: #e0e0e0;
+}
+
+/* ---------- Header ---------- */
+header {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+header p {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* ---------- Main Content ---------- */
+main {
+    flex: 1;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 15px;
+    width: 100%;
+}
+
+/* ---------- Search Section ---------- */
+.search-section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.search-section h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+/* ---------- Dropdown Styles ---------- */
+.dropdown-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.dropdown-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-container label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+.dropdown-container select {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fafafa;
+    cursor: pointer;
+    outline: none;
+}
+
+.dropdown-container select:focus {
+    border-color: #3498db;
+}
+
+.dropdown-container select:disabled {
+    background-color: #eee;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ---------- Search Button ---------- */
+#search-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background-color: #3498db;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#search-btn:hover:not(:disabled) {
+    background-color: #2980b9;
+}
+
+#search-btn:disabled {
+    background-color: #95c8e8;
+    cursor: not-allowed;
+}
+
+/* ---------- Loading Indicator ---------- */
+.loading {
+    text-align: center;
+    padding: 30px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #ddd;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ---------- Error Message ---------- */
+.error-message {
+    background-color: #ffe0e0;
+    border: 1px solid #ff9999;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #cc3333;
+}
+
+/* ---------- Weather Card ---------- */
+.weather-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.weather-header {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.weather-header h2 {
+    font-size: 1.4rem;
+    color: #2c3e50;
+}
+
+.weather-header p {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 3px;
+}
+
+/* Weather icon and temperature row */
+.weather-icon-temp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.weather-icon {
+    font-size: 3.5rem;
+}
+
+.temp {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+#weather-condition {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Weather details grid */
+.weather-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    background-color: #f7f9fc;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ---------- Hidden Utility ---------- */
+.hidden {
+    display: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #2c3e50;
+    color: white;
+    font-size: 0.85rem;
+}
+
+/* ========================================
+   Dark-background card overrides
+   Keep cards readable on dark body bg
+   ======================================== */
+body.weather-thunderstorm .search-section,
+body.weather-thunderstorm .weather-card,
+body.weather-night .search-section,
+body.weather-night .weather-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #333;
+}
+
+body.weather-thunderstorm .weather-header h2,
+body.weather-night .weather-header h2 {
+    color: #2c3e50;
+}
+
+body.weather-thunderstorm .detail-value,
+body.weather-night .detail-value {
+    color: #333;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* On wider screens, show dropdowns side-by-side */
+@media (min-width: 550px) {
+    .dropdown-group {
+        flex-direction: row;
+    }
+
+    .dropdown-container {
+        flex: 1;
+    }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-icon {
+        font-size: 2.5rem;
+    }
+
+    .temp {
+        font-size: 2rem;
+    }
+}
